@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Annual Golf Trip 2026 — Ballybunion &amp; Killarney</title>
+<meta name="description" content="Fri 25 – Sun 27 September 2026. Ballybunion, Mahony's Point, and a few pints in Killarney.">
+<style>
+  :root {
+    --green-deep: #1b4332;
+    --green-mid: #2d6a4f;
+    --green-fairway: #40916c;
+    --green-light: #d8f3dc;
+    --cream: #fdfaf3;
+    --ink: #1d2a24;
+    --ink-soft: #4a5a52;
+    --card: #ffffff;
+    --line: #e2e8e2;
+    --gold: #c9a227;
+    --badge-bg: #fff3cd;
+    --badge-ink: #7a5d00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cream: #101814;
+      --ink: #e7efe9;
+      --ink-soft: #a7b8ae;
+      --card: #1a241e;
+      --line: #2b382f;
+      --green-light: #1f3327;
+      --badge-bg: #3a3012;
+      --badge-ink: #e8c95a;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+
+  /* Hero */
+  header {
+    background: linear-gradient(160deg, var(--green-deep) 0%, var(--green-mid) 70%, var(--green-fairway) 100%);
+    color: #f1faee;
+    text-align: center;
+    padding: 3rem 1.25rem 2.5rem;
+  }
+  header .flag { font-size: 2.5rem; }
+  header h1 {
+    font-size: clamp(1.7rem, 6vw, 2.6rem);
+    line-height: 1.2;
+    margin: 0.5rem 0 0.25rem;
+    letter-spacing: -0.02em;
+  }
+  header .dates {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--green-light);
+    margin-bottom: 0.35rem;
+  }
+  header .sub { opacity: 0.85; font-size: 0.95rem; }
+
+  /* Countdown */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .countdown .unit {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 0.6rem 0.4rem;
+    min-width: 72px;
+  }
+  .countdown .num { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .countdown .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+  .countdown-caption { margin-top: 0.6rem; font-size: 0.85rem; opacity: 0.85; }
+
+  /* Sections */
+  section { margin-top: 2.5rem; }
+  h2 {
+    font-size: 1.35rem;
+    color: var(--green-mid);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  @media (prefers-color-scheme: dark) { h2 { color: #74c69d; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(27, 67, 50, 0.06);
+  }
+  .card h3 { font-size: 1.1rem; margin-bottom: 0.15rem; }
+  .card .day-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green-fairway);
+  }
+  .card p { margin-top: 0.5rem; color: var(--ink-soft); }
+  .card p strong { color: var(--ink); }
+
+  .timeline { list-style: none; margin-top: 0.75rem; }
+  .timeline li {
+    padding: 0.35rem 0 0.35rem 1.5rem;
+    position: relative;
+    color: var(--ink-soft);
+  }
+  .timeline li::before {
+    content: "⛳";
+    position: absolute;
+    left: 0;
+    font-size: 0.85rem;
+  }
+  .timeline li.bus::before { content: "🚌"; }
+  .timeline li.pints::before { content: "🍺"; }
+  .timeline li.grub::before { content: "🍽️"; }
+  .timeline li.bed::before { content: "🛏️"; }
+  .timeline li.home::before { content: "👋"; }
+  .timeline li strong { color: var(--ink); }
+
+  .badge {
+    display: inline-block;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+  }
+
+  .banter {
+    background: var(--green-light);
+    border-left: 4px solid var(--green-fairway);
+    border-radius: 0 10px 10px 0;
+    padding: 0.75rem 1rem;
+    margin-top: 0.85rem;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* Costs table */
+  .costs { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+  .costs td { padding: 0.6rem 0.25rem; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+  .costs td:last-child { text-align: right; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .costs tr:last-child td { border-bottom: none; }
+  .fine-print { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.75rem; }
+
+  /* Links */
+  .links a {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 600;
+    transition: border-color 0.15s;
+  }
+  .links a:hover { border-color: var(--green-fairway); }
+  .links a span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 1.25rem 3rem;
+    color: var(--ink-soft);
+  }
+  footer .signoff { font-size: 1.15rem; font-style: italic; color: var(--ink); margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag">⛳🍀</div>
+  <h1>The Annual Golf Trip 2026</h1>
+  <div class="dates">Fri 25th – Sun 27th September 2026</div>
+  <div class="sub">Ballybunion &amp; Killarney · based on 10 of us going</div>
+  <div class="countdown" id="countdown" aria-label="Countdown to first tee time">
+    <div class="unit"><div class="num" id="cd-days">–</div><div class="label">Days</div></div>
+    <div class="unit"><div class="num" id="cd-hours">–</div><div class="label">Hours</div></div>
+    <div class="unit"><div class="num" id="cd-mins">–</div><div class="label">Mins</div></div>
+    <div class="unit"><div class="num" id="cd-secs">–</div><div class="label">Secs</div></div>
+  </div>
+  <div class="countdown-caption" id="countdown-caption">until we tee off at Ballybunion — 13:20, Friday 25th</div>
+</header>
+
+<main>
+
+  <section id="itinerary">
+    <h2>The Plan</h2>
+
+    <div class="card">
+      <span class="day-tag">Day 1 · Friday 25th</span>
+      <h3>Ballybunion — Cashen Course</h3>
+      <ul class="timeline">
+        <li class="bus"><strong>11:00</strong> — Bus leaves Killarney (no driving, lads — pints are on the itinerary)</li>
+        <li><strong>13:20</strong> — Tee times start on the Cashen</li>
+        <li class="grub">Grub after the round</li>
+        <li class="pints">A few pints, obviously</li>
+        <li class="bus">Bus back to Killarney whenever we're fit for it</li>
+      </ul>
+      <p>The company have sorted the bus both ways, so everyone can enjoy themselves without drawing straws for a driver. And we finally get to experience <strong>Ballybunion</strong> — that alone is worth the trip.</p>
+      <div class="banter">Sozz Lehane, I'm making day 1 harder for you!!! 😜</div>
+    </div>
+
+    <div class="card">
+      <span class="day-tag">Day 2 · Saturday 26th</span>
+      <h3>Mahony's Point, Killarney <span class="badge">Tee time TBC</span></h3>
+      <p>Currently down for an <strong>evening tee time</strong>, but I'm working on getting us out early. Watch this space.</p>
+    </div>
+
+    <div class="card">
+      <span class="day-tag">Day 3 · Sunday 27th</span>
+      <h3>Breakfast &amp; Home</h3>
+      <ul class="timeline">
+        <li class="grub">Full Irish to soak up the damage</li>
+        <li class="bed">Checkout</li>
+        <li class="home">Travel home — see ye all next year</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="accommodation">
+    <h2>🛏️ Where We're Staying</h2>
+    <div class="card">
+      <h3>McSweeney Arms Hotel, Killarney</h3>
+      <p><strong>2 nights</strong> — Friday &amp; Saturday. Town centre, and <strong>most importantly</strong> within falling distance of Scott's and Den Joe's. Priorities were considered carefully in the site selection process.</p>
+    </div>
+  </section>
+
+  <section id="costs">
+    <h2>💶 The Damage</h2>
+    <div class="card">
+      <table class="costs">
+        <tr><td>Golf + 2 nights B&amp;B (per head)</td><td>€460</td></tr>
+        <tr><td>Bus to/from Ballybunion</td><td>TBC</td></tr>
+        <tr><td>Total incl. bus</td><td>≈ last year's rate</td></tr>
+      </table>
+      <p class="fine-print">All based on 10 of us going. Pints, grub and losses on the golf not included.</p>
+    </div>
+  </section>
+
+  <section id="links">
+    <h2>🔗 The Venues</h2>
+    <div class="links">
+      <a href="https://ballybuniongolfclub.com" target="_blank" rel="noopener">Ballybunion Golf Club <span>Day 1 — the Cashen Course</span></a>
+      <a href="https://killarneygolfclub.ie" target="_blank" rel="noopener">Killarney Golf &amp; Fishing Club <span>Day 2 — Mahony's Point</span></a>
+      <a href="https://mcsweeneyarms.ie" target="_blank" rel="noopener">McSweeney Arms Hotel <span>Home base — near Scott's &amp; Den Joe's</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="signoff">Hope this is to yer fancy — hopefully ye can all make it. 🍻</div>
+  <div>Any questions, ye know where to find me.</div>
+</footer>
+
+<script>
+  // First tee time: 13:20 Irish time, 25 Sept 2026 (IST = UTC+1) => 12:20 UTC
+  var teeOff = new Date("2026-09-25T12:20:00Z");
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    var diff = teeOff - new Date();
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML =
+        '<div class="unit" style="min-width:auto;padding:0.6rem 1.2rem;"><div class="num">⛳ We\'re off!</div></div>';
+      document.getElementById("countdown-caption").textContent = "Play well, lads.";
+      clearInterval(timer);
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    document.getElementById("cd-days").textContent = Math.floor(s / 86400);
+    document.getElementById("cd-hours").textContent = pad(Math.floor(s / 3600) % 24);
+    document.getElementById("cd-mins").textContent = pad(Math.floor(s / 60) % 60);
+    document.getElementById("cd-secs").textContent = pad(s % 60);
+  }
+  tick();
+  var timer = setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
