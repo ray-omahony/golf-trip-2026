@@ -184,9 +184,137 @@
     color: var(--ink-soft);
   }
   footer .signoff { font-size: 1.15rem; font-style: italic; color: var(--ink); margin-bottom: 0.5rem; }
+
+  /* Sticky tour nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--green-deep);
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding: 0.6rem 0.75rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: #d8f3dc;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  nav a:hover { background: rgba(255, 255, 255, 0.12); }
+
+  /* Leaderboard */
+  .lb-wrap { overflow-x: auto; }
+  .lb { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lb th {
+    background: var(--green-deep);
+    color: #d8f3dc;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.55rem 0.6rem;
+    text-align: left;
+  }
+  .lb th.num, .lb td.num { text-align: center; }
+  .lb td { padding: 0.6rem; border-bottom: 1px solid var(--line); }
+  .lb tr:last-child td { border-bottom: none; }
+  .lb .pos { font-weight: 800; color: var(--gold); width: 2.5rem; text-align: center; }
+  .lb .player { font-weight: 600; }
+  .lb .total { font-weight: 800; }
+  .lb-status {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-top: 0.75rem;
+  }
+
+  /* The Field */
+  .field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.75rem;
+  }
+  .player-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+  }
+  .player-card .rank {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--green-fairway);
+  }
+  .player-card h3 { font-size: 1.05rem; margin: 0.1rem 0 0.2rem; }
+  .player-card .hcp { font-size: 0.85rem; color: var(--ink-soft); }
+  .player-card .stat {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    border-top: 1px dashed var(--line);
+    padding-top: 0.5rem;
+  }
+
+  /* Odds board */
+  .odds-list { list-style: none; }
+  .odds-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .odds-list li:last-child { border-bottom: none; }
+  .odds-list .price {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: var(--green-deep);
+    color: var(--gold);
+    padding: 0.25rem 0.7rem;
+    border-radius: 8px;
+    min-width: 3.6rem;
+    text-align: center;
+  }
+
+  /* Course guide */
+  .course-card .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .course-card .facts span {
+    background: var(--green-light);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+  }
 </style>
 </head>
 <body>
+
+<nav aria-label="Sections">
+  <a href="#leaderboard">Leaderboard</a>
+  <a href="#field">The Field</a>
+  <a href="#odds">Odds</a>
+  <a href="#courses">Courses</a>
+  <a href="#itinerary">The Plan</a>
+  <a href="#costs">The Damage</a>
+</nav>
 
 <header>
   <div class="flag">⛳🍀</div>
@@ -203,6 +331,60 @@
 </header>
 
 <main>
+
+  <section id="leaderboard">
+    <h2>🏆 Leaderboard</h2>
+    <div class="card">
+      <div class="lb-wrap">
+        <table class="lb">
+          <thead>
+            <tr>
+              <th class="num">Pos</th>
+              <th>Player</th>
+              <th class="num">R1<br>Cashen</th>
+              <th class="num">R2<br>Mahony's</th>
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+      <p class="lb-status" id="lb-status"></p>
+    </div>
+  </section>
+
+  <section id="field">
+    <h2>👥 The Field</h2>
+    <div class="field-grid" id="field-grid"></div>
+  </section>
+
+  <section id="odds">
+    <h2>🎰 The Betting</h2>
+    <div class="card">
+      <ul class="odds-list" id="odds-list"></ul>
+      <p class="fine-print">Prices set by the committee and subject to change on sight of anyone practising. Each-way pays a pint. We are not regulated by anyone.</p>
+    </div>
+  </section>
+
+  <section id="courses">
+    <h2>⛳ Course Guide</h2>
+    <div class="card course-card">
+      <span class="day-tag">Round 1 · Friday</span>
+      <h3>The Cashen Course, Ballybunion</h3>
+      <div class="facts">
+        <span>Links</span><span>Robert Trent Jones Sr.</span><span>Opened 1982</span><span>Co. Kerry coast</span>
+      </div>
+      <p>A rollercoaster links through some of the biggest dunes in Ireland, right beside the world-famous Old Course. Trent Jones called this stretch of duneland the finest property he'd ever worked with. Full of charm, quirks and spectacular holes — and quite happy to eat your ball if you get greedy. Keep it in play off the tee and enjoy the ride.</p>
+    </div>
+    <div class="card course-card">
+      <span class="day-tag">Round 2 · Saturday</span>
+      <h3>Mahony's Point, Killarney Golf &amp; Fishing Club</h3>
+      <div class="facts">
+        <span>Parkland</span><span>Shores of Lough Leane</span><span>MacGillycuddy's Reeks views</span>
+      </div>
+      <p>Championship parkland running along the shores of Lough Leane with the Reeks as a backdrop — comfortably one of the most scenic settings in Irish golf. It saves the best for last: the par-3 18th over the lake shore has been called one of the most memorable holes in golf. No pressure with the trip on the line.</p>
+    </div>
+  </section>
 
   <section id="itinerary">
     <h2>The Plan</h2>
@@ -275,6 +457,80 @@
 </footer>
 
 <script>
+  // ===== TOURNAMENT DATA — the only bit you need to edit =====
+  // Swap in real names/handicaps/odds when known.
+  // After each round, fill in r1/r2 with Stableford points (higher = better).
+  // Playing strokeplay instead? Change SCORING to "strokes" and lower wins.
+  var SCORING = "stableford";
+  var players = [
+    { name: "Player 1",  hcp: 12, odds: "4/1",  stat: "Driving accuracy: depends entirely on pints consumed the night before", r1: null, r2: null },
+    { name: "Player 2",  hcp: 15, odds: "5/1",  stat: "Short game sharp; long game a rumour", r1: null, r2: null },
+    { name: "Player 3",  hcp: 18, odds: "13/2", stat: "Career highlight: a par witnessed by nobody", r1: null, r2: null },
+    { name: "Player 4",  hcp: 20, odds: "8/1",  stat: "Sand saves: n/a — has taken up residency in the bunkers", r1: null, r2: null },
+    { name: "Player 5",  hcp: 14, odds: "10/1", stat: "Putts everything dead weight. Usually dead wrong", r1: null, r2: null },
+    { name: "Player 6",  hcp: 22, odds: "12/1", stat: "Owns more golf gear than shots", r1: null, r2: null },
+    { name: "Player 7",  hcp: 16, odds: "14/1", stat: "Peaks on the front nine, files for retirement on the back", r1: null, r2: null },
+    { name: "Player 8",  hcp: 24, odds: "18/1", stat: "Ball flight best described as 'experimental'", r1: null, r2: null },
+    { name: "Player 9",  hcp: 19, odds: "20/1", stat: "World ranking: unranked, and proud of it", r1: null, r2: null },
+    { name: "Player 10", hcp: 26, odds: "25/1", stat: "Here for Scott's and Den Joe's. The golf is incidental", r1: null, r2: null }
+  ];
+  // ===== END TOURNAMENT DATA =====
+
+  function fracToNum(f) {
+    var p = f.split("/");
+    return p.length === 2 ? Number(p[0]) / Number(p[1]) : Number(f);
+  }
+
+  function renderLeaderboard() {
+    var started = players.some(function (p) { return p.r1 != null || p.r2 != null; });
+    var rows = players.slice();
+    if (started) {
+      rows.sort(function (a, b) {
+        var ta = (a.r1 || 0) + (a.r2 || 0), tb = (b.r1 || 0) + (b.r2 || 0);
+        return SCORING === "stableford" ? tb - ta : ta - tb;
+      });
+    }
+    var html = "", pos = 0, prevTotal = null;
+    rows.forEach(function (p, i) {
+      var total = (p.r1 || 0) + (p.r2 || 0);
+      if (started && total !== prevTotal) { pos = i + 1; prevTotal = total; }
+      html += "<tr>" +
+        '<td class="pos">' + (started ? (rows.filter(function (q) { return ((q.r1 || 0) + (q.r2 || 0)) === total; }).length > 1 ? "T" + pos : pos) : "–") + "</td>" +
+        '<td class="player">' + p.name + "</td>" +
+        '<td class="num">' + (p.r1 == null ? "–" : p.r1) + "</td>" +
+        '<td class="num">' + (p.r2 == null ? "–" : p.r2) + "</td>" +
+        '<td class="num total">' + (started ? total : "–") + "</td>" +
+        "</tr>";
+    });
+    document.getElementById("lb-body").innerHTML = html;
+    document.getElementById("lb-status").textContent = started
+      ? "Scores in " + (SCORING === "stableford" ? "Stableford points — highest wins." : "strokes — lowest wins.")
+      : "Tournament begins Friday 25th September. All to play for.";
+  }
+
+  function renderField() {
+    var byOdds = players.slice().sort(function (a, b) { return fracToNum(a.odds) - fracToNum(b.odds); });
+    document.getElementById("field-grid").innerHTML = byOdds.map(function (p, i) {
+      return '<div class="player-card">' +
+        '<div class="rank">Trip world ranking #' + (i + 1) + "</div>" +
+        "<h3>" + p.name + "</h3>" +
+        '<div class="hcp">Handicap: ' + p.hcp + "</div>" +
+        '<div class="stat">' + p.stat + "</div>" +
+        "</div>";
+    }).join("");
+  }
+
+  function renderOdds() {
+    var byOdds = players.slice().sort(function (a, b) { return fracToNum(a.odds) - fracToNum(b.odds); });
+    document.getElementById("odds-list").innerHTML = byOdds.map(function (p) {
+      return "<li><span>" + p.name + '</span><span class="price">' + p.odds + "</span></li>";
+    }).join("");
+  }
+
+  renderLeaderboard();
+  renderField();
+  renderOdds();
+
   // First tee time: 13:20 Irish time, 25 Sept 2026 (IST = UTC+1) => 12:20 UTC
   var teeOff = new Date("2026-09-25T12:20:00Z");
   function pad(n) { return String(n).padStart(2, "0"); }
